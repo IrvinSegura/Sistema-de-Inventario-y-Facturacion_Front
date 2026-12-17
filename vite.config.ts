@@ -34,8 +34,8 @@ export default defineConfig(({ mode }) => {
       alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
     },
     test: {
-      // Worktrees under .claude/ are other checkouts of this repo, each with its own (older) tests.
-      exclude: [...configDefaults.exclude, '.claude/**'],
+      // Hidden folders can hold other checkouts of this repo, each with its own (older) tests.
+      exclude: [...configDefaults.exclude, '.*/**'],
     },
   }
 })
